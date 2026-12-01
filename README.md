@@ -13,11 +13,11 @@ A Flask backend for speech practice and pronunciation feedback. It accepts recor
 
 ## How Speech Assessment Works
 
-1. The backend receives a practice recording and the expected sentence.
-2. Whisper, through `stable-ts`, aligns the expected text with the recording.
-3. `g2p-en` converts words into phonemes, the individual sounds that make up a word.
-4. A pretrained Wav2Vec2 model extracts audio embeddings. The scoring pipeline compares them with reference phoneme embeddings using cosine similarity.
-5. The API returns pronunciation and fluency scores and stores assessment results in PostgreSQL.
+1. The assessment API receives a recording and a practice sentence ID.
+2. Whisper, through `stable-ts`, transcribes the recording and returns word timestamps.
+3. `g2p-en` converts each transcribed word into phonemes. The scoring pipeline estimates each phoneme's timing by dividing the word's duration into equal segments.
+4. A pretrained Wav2Vec2 model extracts audio embeddings. The pipeline compares them with reference phoneme embeddings using cosine similarity.
+5. The API returns estimated pronunciation and fluency scores and stores the assessment under the selected practice sentence.
 
 ## Tech Stack
 
